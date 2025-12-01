@@ -1,0 +1,13 @@
+<h2>Upload an Image (No Models)</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="image"><br><br>
+    <input type="text" name="filename"><br><br>
+    <button name="upload" type="submit">Upload</button>
+</form>
+
+{% if filename %}
+    <h3>Uploaded Image:</h3>
+    <img src="{{ MEDIA_URL }}{{ filename }}" width="300">
+{% endif %}
